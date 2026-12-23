@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VibeVerse - Your Digital Universe</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#090914;color:#f5f3ff;min-height:100vh}
+:root{--p:#a78bfa;--pink:#f472b6;--card:#17172b;--muted:#aaaac2}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(at 15% 10%,#7025a833,transparent 40%),radial-gradient(at 85% 80%,#e83e9222,transparent 40%)}
+.app{display:flex}
+nav{width:220px;background:#10101cf5;height:100vh;position:fixed;padding:25px 15px;border-right:1px solid #ffffff12}
+.logo{font-size:25px;font-weight:bold;background:linear-gradient(90deg,var(--p),var(--pink));color:transparent;background-clip:text;margin-bottom:30px}
+nav button{width:100%;background:transparent;color:#aaaac2;text-align:left;padding:15px;border:0;border-radius:12px;margin:4px 0;cursor:pointer}
+nav button:hover,nav button.active{background:#8b5cf633;color:white}
+main{margin-left:220px;width:calc(100% - 220px);padding:30px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+header p,.muted{color:var(--muted);margin-top:8px;font-size:14px}
+.avatar{background:linear-gradient(135deg,#8b5cf6,#ec4899);border-radius:50%;padding:15px}
+.page{display:none;animation:fade .3s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{padding:35px;border-radius:25px;background:linear-gradient(120deg,#291b48,#24162d,#18172b);border:1px solid #ffffff15;margin-bottom:25px}
+.hero h1{font-size:clamp(28px,5vw,45px);margin:18px 0}
+.gradient{background:linear-gradient(90deg,#a78bfa,#f472b6);color:transparent;background-clip:text}
+.hero p{color:#bbb;line-height:1.7}
+h2{margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:linear-gradient(145deg,#1c1c33,#131321);border:1px solid #ffffff12;border-radius:18px;padding:22px;margin-bottom:15px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#a78bfa66}
+.card h3{margin:10px 0}
+.card p{color:var(--muted);font-size:14px;line-height:1.6}
+.icon{font-size:30px}
+.btn{background:linear-gradient(100deg,#7c3aed,#db2777);color:white;border:0;padding:12px 18px;border-radius:10px;margin-top:15px;cursor:pointer;font-weight:bold}
+.btn2{background:#292940;color:white;border:1px solid #ffffff15;padding:11px 15px;border-radius:10px;margin:6px;cursor:pointer}
+input,textarea{width:100%;background:#101020;color:white;border:1px solid #35354b;border-radius:10px;padding:13px;margin:10px 0;font:inherit}
+.quote{text-align:center;padding:35px;background:linear-gradient(135deg,#302052,#29152f);border-radius:20px}
+.quote h2{font-size:25px;line-height:1.5}
+.moods{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.mood{background:#1b1b30;color:white;padding:18px;border:1px solid #ffffff18;border-radius:12px;cursor:pointer}
+.mood.selected{border-color:#a78bfa;background:#6d28d933}
+.result{padding:20px;background:#25213c;border-radius:14px;margin-top:20px;line-height:1.6}
+.stat{font-size:35px;color:#c4b5fd;font-weight:bold;margin:12px 0}
+#game{background:#19192e;padding:25px;border-radius:18px;text-align:center;margin-top:20px}
+footer{padding:25px;color:#777;font-size:12px;margin-top:30px;border-top:1px solid #ffffff12}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){nav{width:100%;height:auto;top:auto;bottom:0;display:flex;justify-content:space-around;padding:5px;background:#10101cf5;z-index:5}.logo{display:none}nav button{width:auto;text-align:center;padding:12px 7px;font-size:11px;margin:0}main{margin:0;width:100%;padding:20px 14px 90px}.grid{grid-template-columns:1fr}.hero{padding:24px}.mood{padding:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav>
+<div class="logo">✦ VibeVerse</div>
+<button class="active" onclick="go('home',this)">🏠 Home</button>
+<button onclick="go('mood',this)">🌈 Mood</button>
+<button onclick="go('games',this)">🎮 Games</button>
+<button onclick="go('quotes',this)">✨ Quotes</button>
+<button onclick="go('diary',this)">📔 Diary</button>
+<button onclick="go('profile',this)">👤 Profile</button>
+</nav>
+<main>
+<header><div><h2 id="hello">Welcome, Explorer ✨</h2><p>Your universe. Your vibe.</p></div><div class="avatar" id="av">🌌</div></header>
+
+<section class="page active" id="home">
+<div class="hero"><small>✦ YOUR PERSONAL UNIVERSE</small><h1>Welcome to your<br><span class="gradient">VibeVerse.</span></h1><p>Explore your mood, play games, collect quotes and create your own little universe.</p><button class="btn" onclick="go('mood')">Explore Universe →</button></div>
+<h2>Explore your world</h2>
+<div class="grid">
+<div class="card"><div class="icon">🌈</div><h3>Mood Space</h3><p>Discover your vibe and get a special message.</p><button class="btn" onclick="go('mood')">Explore →</button></div>
+<div class="card"><div class="icon">🎮</div><h3>Mini Games</h3><p>Guess numbers and challenge your brain.</p><button class="btn" onclick="go('games')">Play →</button></div>
+<div class="card"><div class="icon">✨</div><h3>Quote Universe</h3><p>Save your favorite quotes and find inspiration.</p><button class="btn" onclick="go('quotes')">Discover →</button></div>
+<div class="card"><div class="icon">📔</div><h3>Daily Diary</h3><p>Record your feelings and memories.</p><button class="btn" onclick="go('diary')">Write →</button></div>
+<div class="card"><div class="icon">👤</div><h3>My Space</h3><p>Customize your own personal profile.</p><button class="btn" onclick="go('profile')">Customize →</button></div>
+<div class="card"><div class="icon">🌌</div><h3>Your Stats</h3><p>See your saved quotes, diary and games.</p><button class="btn" onclick="go('profile')">View →</button></div>
+</div>
+</section>
+
+<section class="page" id="mood">
+<h1>🌈 Mood Space</h1><p class="muted">How are you feeling today?</p>
+<div class="moods">
+<button class="mood" onclick="pick('Happy',this)">😄 Happy</button>
+<button class="mood" onclick="pick('Chill',this)">😎 Chill</button>
+<button class="mood" onclick="pick('Sad',this)">🥺 Sad</button>
+<button class="mood" onclick="pick('Angry',this)">😤 Angry</button>
+<button class="mood" onclick="pick('Confused',this)">🤔 Confused</button>
+</div>
+<button class="btn" onclick="reveal()">Reveal My Vibe ✨</button>
+<div id="mresult"></div>
+</section>
+
+<section class="page" id="games">
+<h1>🎮 Mini Games</h1><p class="muted">Take a break and have some fun.</p>
+<div class="grid">
+<div class="card"><div class="icon">🔢</div><h3>Number Guess</h3><p>Find the secret number from 1 to 100.</p><button class="btn" onclick="guessStart()">Play Game</button></div>
+<div class="card"><div class="icon">🧠</div><h3>Quick Quiz</h3><p>Test your general knowledge.</p><button class="btn" onclick="quizStart()">Play Quiz</button></div>
+</div>
+<div id="game"><h2>Choose a game to begin 🚀</h2></div>
+</section>
+
+<section class="page" id="quotes">
+<h1>✨ Quote Universe</h1><p class="muted">A little inspiration for your day.</p>
+<div class="quote"><div style="font-size:40px">“</div><h2 id="qtext">Your vibe attracts your tribe.</h2><p id="qauthor">— VibeVerse</p><button class="btn" onclick="newQuote()">Next Quote</button><button class="btn2" onclick="saveQuote()">❤️ Save Quote</button></div>
+<h2>❤️ Favorites</h2><div id="favorites"></div>
+</section>
+
+<section class="page" id="diary">
+<h1>📔 Daily Diary</h1><p class="muted">Your thoughts, your memories.</p>
+<div class="card"><h3>How was your day?</h3>
+<div class="moods"><button class="mood" onclick="dmood('Amazing',this)">🤩 Amazing</button><button class="mood" onclick="dmood('Good',this)">😊 Good</button><button class="mood" onclick="dmood('Okay',this)">😐 Okay</button><button class="mood" onclick="dmood('Bad',this)">😔 Bad</button></div>
+<textarea id="note" rows="5" placeholder="Write about your day..."></textarea><button class="btn" onclick="saveDiary()">Save My Day</button></div>
+<h2>Previous Entries</h2><div id="entries"></div>
+</section>
+
+<section class="page" id="profile">
+<h1>👤 My Space</h1><p class="muted">Make your universe your own.</p>
+<div class="card"><h3>Personalize Profile</h3><input id="name" placeholder="Your nickname"><input id="emoji" placeholder="Favorite emoji"><button class="btn" onclick="saveProfile()">Save Profile</button></div>
+<h2>Your Stats</h2><div class="grid">
+<div class="card"><p>Diary Entries</p><div class="stat" id="ds">0</div></div>
+<div class="card"><p>Saved Quotes</p><div class="stat" id="qs">0</div></div>
+<div class="card"><p>Games Played</p><div class="stat" id="gs">0</div></div>
+</div>
+</section>
+<footer>VibeVerse © 2026 | Made with ✨ & creativity</footer>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(id,b){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');else document.querySelectorAll('nav button').forEach(x=>{if(x.getAttribute('onclick').includes("'"+id+"'"))x.classList.add('active')});window.scrollTo(0,0)}
+const get=(k,d=[])=>JSON.parse(localStorage.getItem('vv'+k)||JSON.stringify(d));
+const put=(k,v)=>localStorage.setItem('vv'+k,JSON.stringify(v));
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+let prof=get('Profile',{name:'Explorer',emoji:'🌌'});
+function saveProfile(){prof={name:$('name').value||'Explorer',emoji:$('emoji').value||'🌌'};put('Profile',prof);updateProfile();alert('Profile saved! ✨')}
+function updateProfile(){$('hello').innerText='Welcome, '+prof.name+' ✨';$('av').innerText=prof.emoji;$('name').value=prof.name;$('emoji').value=prof.emoji}
+updateProfile();
+
+let selected='';
+function pick(m,b){selected=m;document.querySelectorAll('#mood .mood').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}
+function reveal(){if(!selected)return alert('Choose a mood first!');let msg={Happy:'Keep shining! Your smile is powerful ☀️',Chill:'Slow down. Enjoy the moment 🌊',Sad:'It is okay not to be okay. Be kind to yourself 💜',Angry:'Pause. Breathe. Protect your peace 🌿',Confused:'One small step is enough. You will figure it out 🌌'};$('mresult').innerHTML='<div class="result"><h2>Your vibe: '+safe(selected)+'</h2>'+msg[selected]+'</div>';put('Mood',selected)}
+
+const qs=[['Your vibe attracts your tribe.','VibeVerse'],['Small steps create big changes.','Daily Inspiration'],['Be yourself. Everyone else is taken.','Oscar Wilde'],['Life is short. Make it interesting.','VibeVerse'],['Stars cannot shine without darkness.','Daily Inspiration'],['You are allowed to start over.','VibeVerse'],['Dream big. Stay humble.','Daily Inspiration'],['Do what makes your soul happy.','VibeVerse'],['Your story is still being written.','VibeVerse'],['Sometimes doing nothing is doing something.','Chill Thoughts']];
+let qi=0;
+function newQuote(){qi=Math.floor(Math.random()*qs.length);$('qtext').innerText=qs[qi][0];$('qauthor').innerText='— '+qs[qi][1]}
+function saveQuote(){let a=get('Quotes');if(a.includes(qs[qi][0]))return alert('Already saved! ❤️');a.push(qs[qi][0]);put('Quotes',a);renderQuotes();stats();alert('Quote saved!')}
+function renderQuotes(){$('favorites').innerHTML=get('Quotes').map(x=>'<div class="card">❤️ '+safe(x)+'</div>').join('')||'<p class="muted">No favorites yet.</p>'}
+newQuote();renderQuotes();
+
+let secret=0,attempts=0;
+function countGame(){localStorage.setItem('vvGames',Number(localStorage.getItem('vvGames')||0)+1);stats()}
+function guessStart(){secret=Math.ceil(Math.random()*100);attempts=0;$('game').innerHTML='<h2>🔢 Number Guess</h2><p>Pick a number between 1 and 100.</p><input id="guess" type="number" placeholder="Your guess" style="width:150px"><br><button class="btn" onclick="checkGuess()">Guess</button><p id="gr" style="margin-top:20px"></p>';countGame()}
+function checkGuess(){let n=Number($('guess').value);if(n<1||n>100)return $('gr').innerText='Enter 1 to 100';attempts++;$('gr').innerText=n===secret?'🎉 Correct in '+attempts+' tries!':n<secret?'📈 Too low! Try higher.':'📉 Too high! Try lower.'}
+function quizStart(){$('game').innerHTML='<h2>🧠 Quick Quiz</h2><p style="margin:20px">Which planet is known as the Red Planet?</p><button class="btn2" onclick="answer(0)">Earth</button><button class="btn2" onclick="answer(1)">Mars</button><button class="btn2" onclick="answer(0)">Venus</button><p id="qr" style="margin-top:20px"></p>';countGame()}
+function answer(n){$('qr').innerText=n?'🎉 Correct! Mars is the Red Planet.':'❌ Wrong! It is Mars.'}
+
+let diaryMood='';
+function dmood(m,b){diaryMood=m;document.querySelectorAll('#diary .mood').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}
+function saveDiary(){if(!diaryMood)return alert('Select your mood first!');let a=get('Diary');a.unshift({m:diaryMood,n:$('note').value,d:new Date().toLocaleDateString()});put('Diary',a);$('note').value='';diaryMood='';renderDiary();stats();alert('Your day saved! 📔')}
+function renderDiary(){$('entries').innerHTML=get('Diary').map(x=>'<div class="card"><p>'+safe(x.d)+'</p><h3>'+safe(x.m)+'</h3><p>'+safe(x.n||'No notes')+'</p></div>').join('')||'<p class="muted">Your diary is empty.</p>'}
+function stats(){$('ds').innerText=get('Diary').length;$('qs').innerText=get('Quotes').length;$('gs').innerText=localStorage.getItem('vvGames')||0}
+renderDiary();stats();
+</script>
+</body>
+</html>
